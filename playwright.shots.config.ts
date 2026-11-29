@@ -12,13 +12,13 @@ export default defineConfig({
   reporter: [['list']],
   timeout: 300_000,
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: 'http://localhost:4271',
     ...devices['Desktop Chrome'],
     ...(chrome ? { launchOptions: { executablePath: chrome } } : {}),
   },
   webServer: {
     command: 'npm run build && npm run preview',
-    url: 'http://localhost:4173',
+    url: 'http://localhost:4271',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

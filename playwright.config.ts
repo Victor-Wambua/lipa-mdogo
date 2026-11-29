@@ -15,7 +15,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   timeout: 90_000,
-  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://localhost:4271', trace: 'retain-on-failure' },
   projects: [
     {
       name: 'chromium',
@@ -29,7 +29,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run build && npm run preview',
-    url: 'http://localhost:4173',
+    url: 'http://localhost:4271',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

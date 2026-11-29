@@ -1,11 +1,11 @@
 // Lab measurements for docs/ACCEPTANCE.md: bundle sizes, and load and interaction timing on a
 // throttled profile (CPU 4x slower, Slow 4G, then offline). Needs `npm run build` and a running
-// `npm run preview` on :4173. Usage: CHROME_PATH=... node scripts/measure.mjs
+// `npm run preview` on :4271. Usage: CHROME_PATH=... node scripts/measure.mjs
 import { chromium } from '@playwright/test';
 import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
-const URL_BASE = process.env.BASE_URL ?? 'http://localhost:4173';
+const URL_BASE = process.env.BASE_URL ?? 'http://localhost:4271';
 const exe = process.env.CHROME_PATH;
 
 // ---- bundle sizes ---------------------------------------------------------------------------------
