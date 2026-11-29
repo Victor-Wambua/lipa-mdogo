@@ -141,10 +141,12 @@ export async function newPlanPage(query: URLSearchParams): Promise<RenderResult>
     query.get('template') ?? '',
     ids.t,
   );
+  const value = (field: HTMLElement) =>
+    Number((field.querySelector('select') as HTMLSelectElement).value);
   const read = () => ({
-    customerId: Number((document.getElementById(ids.c) as HTMLSelectElement).value),
-    productId: Number((document.getElementById(ids.p) as HTMLSelectElement).value),
-    templateId: Number((document.getElementById(ids.t) as HTMLSelectElement).value),
+    customerId: value(pickC),
+    productId: value(pickP),
+    templateId: value(pickT),
   });
   const stage = h('div', { class: 'stack-l', 'aria-live': 'polite' });
   const pickErr = h('div', { 'aria-live': 'assertive' });

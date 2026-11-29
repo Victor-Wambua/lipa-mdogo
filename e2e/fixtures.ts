@@ -47,7 +47,8 @@ export async function signInAs(page: Page, username: string): Promise<void> {
   await page.getByLabel('Username').fill(username);
   await page.getByLabel('PIN').fill(PIN);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.locator('#page-title')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('#page-title')).toBeVisible();
 }
 
 export async function signOut(page: Page): Promise<void> {

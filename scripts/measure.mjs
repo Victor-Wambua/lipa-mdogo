@@ -149,9 +149,13 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   };
   if (name === 'cpu4x-slow4g') {
     // offline: the service worker must already hold the app
-    await page.waitForFunction(
-      async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated',
-    );
+    for (let i = 0; i < 100; i += 1) {
+      const ready = await page.evaluate(
+        async () => !!navigator.serviceWorker.controller && (await caches.keys()).length > 0,
+      );
+      if (ready) break;
+      await page.waitForTimeout(300);
+    }
     await cdp.send('Network.emulateNetworkConditions', {
       offline: true,
       latency: 0,

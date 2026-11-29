@@ -12,8 +12,12 @@ test('the Try this path from the counter to the certificate', async ({ page, err
   // 1. Attendant: new plan for Amina, KES 18,000 phone, 20% down, 6 weekly instalments.
   await signInAs(page, 'attendant');
   await page.getByRole('link', { name: 'New plan' }).first().click();
-  await page.getByLabel('Customer', { exact: true }).selectOption({ label: 'Amina Demo · 2547****101' });
-  await page.getByLabel('Item', { exact: true }).selectOption({ label: 'Smartphone, 64 GB · KES 18,000' });
+  await page
+    .getByLabel('Customer', { exact: true })
+    .selectOption({ label: 'Amina Demo · 2547****101' });
+  await page
+    .getByLabel('Item', { exact: true })
+    .selectOption({ label: 'Smartphone, 64 GB · KES 18,000' });
   await page
     .getByLabel('Plan', { exact: true })
     .selectOption({ label: 'Phone: 20% down, 6 weeks' });
