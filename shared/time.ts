@@ -1,6 +1,6 @@
 /**
- * Time rules. Instants are stored as UTC milliseconds. Business days (due dates, lease dates,
- * periods) are Nairobi calendar dates written `YYYY-MM-DD`, and a billing period is `YYYY-MM`.
+ * Time rules. Instants are stored as UTC milliseconds. Business days (agreement and due dates)
+ * are Nairobi calendar dates written `YYYY-MM-DD`; a month is `YYYY-MM`.
  * Nairobi is UTC+3 all year with no daylight saving, so the arithmetic is exact. Nothing here
  * reads the system clock: callers pass `now` in (see `Clock`).
  */
@@ -74,8 +74,23 @@ export function addMonths(period: string, n: number): string {
   return `${pad(Math.floor(index / 12), 4)}-${pad((index % 12) + 1)}`;
 }
 
-/** Due date of a period's rent: the lease's due day (1 to 28), so it exists in every month. */
-export const dueDateFor = (period: string, dueDay: number): string => `${period}-${pad(dueDay)}`;
+/**
+ * The date `n` calendar months after `date`, on the same day of the month, clamped to the month's last
+ * day (31 Jan + 1 month = 28 Feb, or 29 in a leap year). Always computed from the original date, never
+ * from the previous result, so a monthly schedule does not drift: 31 Jan, 28 Feb, 31 Mar.
+ */
+export function addMonthsClamped(date: string, n: number): string {
+  if (!isDate(date)) throw new RangeError(`not a date: ${date}`);
+  const period = addMonths(periodOf(date), n);
+  const day = Math.min(Number(date.slice(8, 10)), daysInMonth(period));
+  return `${period}-${pad(day)}`;
+}
+
+/** 0 for Monday to 6 for Sunday. 1970-01-01 was a Thursday. */
+export const weekdayIndex = (date: string): number => (((dayNumber(date) + 3) % 7) + 7) % 7;
+
+/** The Monday on or before a date. */
+export const startOfWeek = (date: string): string => addDays(date, -weekdayIndex(date));
 
 const dateFmt = new Intl.DateTimeFormat('en-KE', {
   timeZone: 'Africa/Nairobi',
@@ -105,6 +120,13 @@ export function formatDate(date: string): string {
 
 /** "28 Nov 2026, 14:32" in Nairobi time from an instant. */
 export const formatDateTime = (ms: number): string => `${dateTimeFmt.format(new Date(ms))} EAT`;
+
+const weekdayFmt = new Intl.DateTimeFormat('en-KE', { timeZone: 'UTC', weekday: 'short' });
+
+/** "Sat 28 Nov 2026": the weekday helps when someone is deciding which day to pay. */
+export function formatDateLong(date: string): string {
+  return `${weekdayFmt.format(new Date(`${date}T00:00:00Z`))} ${formatDate(date)}`;
+}
 
 /** "November 2026" from a period. */
 export const formatPeriod = (period: string): string =>
