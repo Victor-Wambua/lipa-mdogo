@@ -25,7 +25,7 @@ cannot describe an APR, which is the point: it is for a seller deferring payment
 ## ADR 3. One rounding rule, defined once
 
 **Decision.** Deposit = cash price × percent ÷ 100, rounded half up (`roundDiv`). The balance (cash price − deposit)
-and the plan fee are each divided over *n* instalments with the integer quotient, and **the remainder goes to the
+and the plan fee are each divided over _n_ instalments with the integer quotient, and **the remainder goes to the
 final instalment**. Nothing else rounds.
 **Consequences.** Instalments 1 to n-1 are equal; the last is larger by less than n shillings for each of the two
 parts. Property tests cover every n from 1 to 26 and prices up to the cap.
@@ -33,8 +33,8 @@ parts. Property tests cover every n from 1 to 26 and prices up to the cap.
 ## ADR 4. Due dates are computed from the agreement date, not chained
 
 **Context.** Monthly plans starting on 31 January must not drift (31 Jan, 28 Feb, 28 Mar...).
-**Decision.** Instalment *k* is due on `anchor + 7k days` (weekly) or on the anchor's day of month, in month
-*anchor + k*, clamped to that month's last day (monthly). Computed from the anchor each time. Nairobi calendar
+**Decision.** Instalment _k_ is due on `anchor + 7k days` (weekly) or on the anchor's day of month, in month
+_anchor + k_, clamped to that month's last day (monthly). Computed from the anchor each time. Nairobi calendar
 dates (`YYYY-MM-DD`); no `Date.now()` in logic; the clock is injected.
 **Consequences.** 31 Jan, 28 Feb (29 in a leap year), 31 Mar. Property test over every day of three years.
 
@@ -62,13 +62,13 @@ demo clock moves; a deployment would run it from a scheduled trigger at 00:05 Na
 ## ADR 6a. Days late are counted from the due date
 
 Portfolio-at-risk buckets (1 to 7, 8 to 30, over 30 days) count days since the **due date**, not since grace
-ended. Grace only delays the fee. The bucket holds the *whole outstanding balance* of a plan whose oldest
+ended. Grace only delays the fee. The bucket holds the _whole outstanding balance_ of a plan whose oldest
 overdue instalment is in that bucket, the usual "portfolio at risk" meaning. Overdue amount is only the overdue instalments.
 
 ## ADR 7. Agreed terms are never edited; due dates are versioned
 
 **Decision.** `schedule_items` hold immutable amounts. Due dates live in `item_due_dates` per `plan_versions`
-row. Version 1 is the agreement. A reschedule inserts version *n+1* with new dates and keeps the old rows.
+row. Version 1 is the agreement. A reschedule inserts version _n+1_ with new dates and keeps the old rows.
 Triggers refuse UPDATE and DELETE on agreed versions, items, allocations, receipts, journal and audit rows.
 **Consequences.** "What was agreed" is always answerable. A reschedule shifts the chosen instalment and every
 later unpaid one by the same number of days (at most 60), so spacing is preserved. A late fee already assessed stays.

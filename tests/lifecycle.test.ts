@@ -11,7 +11,7 @@ import { handbackNote, listReminders, planDetail } from '../server/domain/report
 import { setReminderWording } from '../server/domain/setup.ts';
 import { verifyBooks } from '../server/domain/books.ts';
 import { startOfNairobiDay } from '../shared/time.ts';
-import { ATTENDANT, ctxFor, makePlan, openTestDb, ref, seedWorld, type World } from './helpers.ts';
+import { ATTENDANT, makePlan, openTestDb, ref, seedWorld, type World } from './helpers.ts';
 
 let db: Db;
 let w: World;
