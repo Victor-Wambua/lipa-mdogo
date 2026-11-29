@@ -1,0 +1,60 @@
+{
+  "measuredAt": "2026-11-29T09:06:00.223Z",
+  "viewport": "390x844 @2x, mobile emulation",
+  "bundle": {
+    "shellJsGzip": 88367,
+    "shellJsRaw": 280975,
+    "cssGzip": 5569,
+    "wasmGzip": 337237,
+    "htmlGzip": 788,
+    "firstLoadGzip": 432515,
+    "firstLoadWithoutWasmGzip": 95278
+  },
+  "results": {
+    "unthrottled": {
+      "signInPaintedMs": 57,
+      "demoReadyMs": 373,
+      "signInToOverviewMs": 268,
+      "screenChangeMs": [
+        47,
+        59,
+        54,
+        47
+      ],
+      "vitals": {
+        "lcp": 60,
+        "cls": 0,
+        "inp": 32
+      },
+      "marks": {
+        "lipa:start": 30,
+        "lipa:wasm-ready": 80,
+        "lipa:data-ready": 369
+      },
+      "transferBytesFirstLoad": 431687
+    },
+    "cpu4x-slow4g": {
+      "signInPaintedMs": 1002,
+      "demoReadyMs": 3985,
+      "signInToOverviewMs": 346,
+      "screenChangeMs": [
+        98,
+        76,
+        101,
+        116
+      ],
+      "vitals": {
+        "lcp": 868,
+        "cls": 0,
+        "inp": 56
+      },
+      "marks": {
+        "lipa:start": 804,
+        "lipa:wasm-ready": 2604,
+        "lipa:data-ready": 3974
+      },
+      "transferBytesFirstLoad": 431687
+    },
+    "offlineReloadWithSessionMs": 189
+  }
+}

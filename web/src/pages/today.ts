@@ -63,7 +63,7 @@ export async function todayPage(): Promise<RenderResult> {
     h(
       'section',
       { class: 'stack-s', 'aria-label': 'Due and overdue' },
-      sectionTitle(T.dueWeek),
+      sectionTitle('Due and overdue'),
       glance([
         [T.dueWeek, formatKes(o.dueThisWeek.kes), plural(o.dueThisWeek.items, 'payment')],
         [T.overdue, formatKes(o.overdue.kes), T.overdueNote(o.overdue.plans)],

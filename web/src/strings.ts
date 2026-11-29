@@ -175,7 +175,7 @@ export const S = {
     next: 'Next payment',
     schedule: 'Schedule',
     scheduleCaption: 'Payments on this plan, with what is paid and what is left',
-    colNo: 'No.',
+    colNo: 'Payment',
     colDue: 'Due',
     colAmount: 'Amount',
     colPaid: 'Paid',

@@ -385,7 +385,7 @@ export async function seedDemo(db: Db, opts: SeedOptions): Promise<{ firstDay: s
         planIds.get(mutua) as number,
         'No payment for six weeks and no answer to three calls. Marked defaulted by the owner.',
       );
-    if (yieldEvery(day) && opts.yieldToMain) await opts.yieldToMain();
+    if (opts.yieldToMain) await opts.yieldToMain();
   }
 
   // A prompt the customer tapped twice, whose second success arrived after the plan was already paid: held as a credit for a person to deal with.
@@ -404,7 +404,6 @@ export async function seedDemo(db: Db, opts: SeedOptions): Promise<{ firstDay: s
   return { firstDay: first };
 }
 
-const yieldEvery = (day: number) => day % 8 === 0;
 
 function insertUser(
   db: Db,

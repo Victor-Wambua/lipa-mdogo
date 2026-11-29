@@ -131,6 +131,8 @@ export function dataTable<T>(opts: {
   empty?: Child;
   /** A table with many columns switches to stacked cards earlier (below 52rem of its own width instead of 36rem). */
   wide?: boolean;
+  /** Keep a real table at every width, in a smaller type, for short tables of numbers (a schedule, a fee list). */
+  compact?: boolean;
 }): HTMLElement {
   if (opts.rows.length === 0 && opts.empty) return h('div', null, opts.empty as Child);
   const head = h(
@@ -169,7 +171,7 @@ export function dataTable<T>(opts: {
     { class: 'table-wrap' },
     h(
       'table',
-      { class: 'cards', role: 'table' },
+      { class: opts.compact ? 'compact' : 'cards', role: 'table' },
       h('caption', { class: opts.hideCaption ? 'sr-only' : '' }, opts.caption),
       h('thead', { role: 'rowgroup' }, head),
       h('tbody', { role: 'rowgroup' }, ...body),
@@ -179,6 +181,7 @@ export function dataTable<T>(opts: {
   // Switch between a real table and stacked cards by the table's own width, not the screen's,
   // so a table in a narrow column or beside the sidebar still reads well.
   const table = wrap.querySelector('table') as HTMLTableElement;
+  if (opts.compact) return wrap;
   // rem follows the reader's text size, so a larger text size switches to cards sooner.
   const apply = (width: number) => {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;

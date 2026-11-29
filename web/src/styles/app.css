@@ -1240,3 +1240,16 @@ th a {
     max-width: none;
   }
 }
+
+/* Short tables of numbers stay tables at every width, in a smaller type. */
+table.compact {
+  font-size: var(--step--1);
+}
+table.compact th,
+table.compact td {
+  padding: var(--s2) var(--s2);
+  vertical-align: top;
+}
+table.compact th[scope='row'] {
+  text-align: left;
+}

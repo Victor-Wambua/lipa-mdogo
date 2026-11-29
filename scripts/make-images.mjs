@@ -1,7 +1,7 @@
-// Renders the app icons (192 and 512) and the 1280x640 social preview from small SVG sources with
+// Renders the app icons (192 and 512) and the 1280x640 social preview from small SVG/HTML sources with
 // the Chromium that Playwright drives. Run: CHROME_PATH=... node scripts/make-images.mjs
 import { chromium } from '@playwright/test';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const exe = process.env.CHROME_PATH;
 const browser = await chromium.launch(exe ? { executablePath: exe } : {});
@@ -10,7 +10,7 @@ const icon = readFileSync(new URL('../web/public/favicon.svg', import.meta.url),
 async function render(html, width, height, out) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   await page.setContent(html);
-  await page.screenshot({ path: out, omitBackground: false });
+  await page.screenshot({ path: out });
   await page.close();
 }
 
@@ -23,28 +23,34 @@ for (const size of [192, 512]) {
   );
 }
 
-const social = `<!doctype html><html><body style="margin:0;width:1280px;height:640px;background:#f7f4ed;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:#1d1a16;position:relative;overflow:hidden">
+const sq = (label, kind) => {
+  const styles = {
+    paid: 'background:#0b6b52;border:3px solid #0b6b52;color:#fff',
+    late: 'border:3px solid #a1252b;color:#a1252b;background:repeating-linear-gradient(135deg,transparent 0 5px,#f8e1e1 5px 10px)',
+    due: 'border:6px double #0b6b52;color:#14201a;background:#fafcf8',
+    up: 'border:3px dashed #44524a;color:#44524a;background:#fafcf8',
+  };
+  return `<span style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:5px;font:700 21px system-ui;${styles[kind]}">${label}</span>`;
+};
+const social = `<!doctype html><html><body style="margin:0;width:1280px;height:640px;background:#f2f5f0;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;color:#14201a;position:relative;overflow:hidden">
 <div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:20px">
   ${icon.replace('<svg ', '<svg width="84" height="84" ')}
-  <div style="font-size:64px;font-weight:700;letter-spacing:-0.02em">Kod<span style="color:#9a3412">i</span></div>
+  <div style="font-size:64px;font-weight:700;letter-spacing:-0.02em">Lipa <span style="color:#0b6b52">Mdogo</span></div>
 </div>
-<div style="position:absolute;left:72px;top:200px;width:700px;font-size:54px;line-height:1.14;font-weight:600">Rent collected by M‑Pesa prompt, matched to the right unit and month.</div>
-<div style="position:absolute;left:72px;top:455px;width:640px;font-family:system-ui,sans-serif;font-size:26px;line-height:1.4;color:#4d463b">Arrears ageing, plain tenant statements, a double-entry journal. A demo with invented data.</div>
-<div style="position:absolute;left:72px;bottom:48px;font-family:ui-monospace,Menlo,monospace;font-size:22px;color:#4d463b">TypeScript · Hono · SQLite in the browser</div>
-<div style="position:absolute;right:72px;top:96px;width:380px;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums">
-  <div style="font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#4d463b;border-bottom:2px solid #1d1a16;padding-bottom:8px">Arrears ageing</div>
-  <div style="display:flex;height:34px;margin-top:18px;border:1px solid #8b8372;border-radius:4px;overflow:hidden">
-    <span style="flex:1;background:#5f8366"></span><span style="flex:4;background:#9c7a00;border-left:3px solid #f7f4ed"></span><span style="flex:2;background:#b45f12;border-left:3px solid #f7f4ed"></span><span style="flex:1.6;background:#b03a24;border-left:3px solid #f7f4ed"></span><span style="flex:1.8;background:#7d1f1f;border-left:3px solid #f7f4ed"></span>
-  </div>
-  <table style="width:100%;margin-top:20px;border-collapse:collapse;font-size:22px">
-    <tr><td style="padding:7px 0">Not yet due</td><td style="text-align:right">KES 20,500</td></tr>
-    <tr><td style="padding:7px 0">1 to 30 days</td><td style="text-align:right">KES 88,500</td></tr>
-    <tr><td style="padding:7px 0">31 to 60 days</td><td style="text-align:right">KES 41,700</td></tr>
-    <tr><td style="padding:7px 0">61 to 90 days</td><td style="text-align:right">KES 33,000</td></tr>
-    <tr><td style="padding:7px 0">Over 90 days</td><td style="text-align:right">KES 37,500</td></tr>
+<div style="position:absolute;left:72px;top:200px;width:660px;font-size:54px;line-height:1.14;font-weight:600">Buy now, pay a little at a time, with every date written down.</div>
+<div style="position:absolute;left:72px;top:430px;width:640px;font-family:system-ui,sans-serif;font-size:26px;line-height:1.4;color:#44524a">A deposit, a schedule, grace days, one capped late fee, and an honest view of who is behind. A demo with invented data.</div>
+<div style="position:absolute;left:72px;bottom:48px;font-family:ui-monospace,Menlo,monospace;font-size:22px;color:#44524a">TypeScript · Hono · SQLite in the browser · M-Pesa prompt</div>
+<div style="position:absolute;right:72px;top:104px;width:450px;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums">
+  <div style="font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#44524a;border-bottom:2px solid #14201a;padding-bottom:8px">Phone, KES 18,600 in all</div>
+  <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${sq('D', 'paid')}${sq('1', 'paid')}${sq('2', 'paid')}${sq('3', 'late')}${sq('4', 'due')}${sq('5', 'up')}${sq('6', 'up')}</div>
+  <table style="width:100%;margin-top:26px;border-collapse:collapse;font-size:21px">
+    <tr><td style="padding:7px 0">Deposit today</td><td style="text-align:right">KES 3,600</td></tr>
+    <tr><td style="padding:7px 0">6 weekly instalments of</td><td style="text-align:right">KES 2,500</td></tr>
+    <tr><td style="padding:7px 0">Plan fee, flat</td><td style="text-align:right">KES 600</td></tr>
+    <tr><td style="padding:7px 0;border-top:2px solid #14201a"><b>Late fee, each</b></td><td style="text-align:right;border-top:2px solid #14201a"><b>KES 100, up to 500</b></td></tr>
   </table>
 </div>
 </body></html>`;
+mkdirSync(new URL('../docs', import.meta.url).pathname, { recursive: true });
 await render(social, 1280, 640, new URL('../docs/social-preview.png', import.meta.url).pathname);
-writeFileSync(new URL('../.measure/images.done', import.meta.url), String(Date.now()));
 await browser.close();

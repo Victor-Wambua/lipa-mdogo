@@ -71,11 +71,11 @@ const PAIRS = [
   ['rule-strong', 'bg', 3, 'Input and button borders on the page'],
   ['rule-strong', 'surface', 3, 'Input and button borders on cards'],
   ['accent', 'surface', 3, 'Accent as a UI indicator (active tab, nav marker)'],
-  ['bar-current', 'surface-2', 3, 'Ageing bar: not yet due'],
-  ['bar-1', 'surface-2', 3, 'Ageing bar: 1 to 30 days'],
-  ['bar-2', 'surface-2', 3, 'Ageing bar: 31 to 60 days'],
-  ['bar-3', 'surface-2', 3, 'Ageing bar: 61 to 90 days'],
-  ['bar-4', 'surface-2', 3, 'Ageing bar: over 90 days'],
+  ['risk-1', 'surface-2', 3, 'Risk bar: 1 to 7 days late'],
+  ['risk-2', 'surface-2', 3, 'Risk bar: 8 to 30 days late'],
+  ['risk-3', 'surface-2', 3, 'Risk bar: over 30 days late'],
+  ['ok', 'surface', 3, 'Ladder: part-paid marker'],
+  ['accent', 'bg', 3, 'Ladder: paid and due squares'],
 ];
 
 const rows = [];

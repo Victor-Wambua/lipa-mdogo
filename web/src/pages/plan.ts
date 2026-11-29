@@ -42,10 +42,14 @@ function scheduleTable(d: PlanDetail): HTMLElement {
   return dataTable({
     caption: P.scheduleCaption,
     hideCaption: true,
-    wide: true,
+    compact: true,
     rows: d.items,
     columns: [
-      { label: P.colNo, rowHeader: true, cell: (i) => itemLabel(i) },
+      {
+        label: P.colNo,
+        rowHeader: true,
+        cell: (i) => h('span', null, itemLabel(i), h('small', { class: 'block' }, stateWord(i))),
+      },
       {
         label: P.colDue,
         cell: (i) =>
@@ -59,9 +63,7 @@ function scheduleTable(d: PlanDetail): HTMLElement {
           ),
       },
       { label: P.colAmount, num: true, cell: (i) => formatKes(i.amountKes) },
-      { label: P.colPaid, num: true, cell: (i) => formatKes(i.paidKes + i.waivedKes) },
       { label: P.colLeft, num: true, cell: (i) => formatKes(i.outstandingKes) },
-      { label: P.colState, cell: (i) => stateWord(i) },
     ],
     footer: [
       h(
@@ -69,13 +71,7 @@ function scheduleTable(d: PlanDetail): HTMLElement {
         { class: 'is-total' },
         h('th', { scope: 'row', colspan: 2 }, P.total),
         h('td', { class: 'num' }, formatKes(d.terms.totalOwedKes)),
-        h(
-          'td',
-          { class: 'num' },
-          formatKes(d.items.reduce((s, i) => s + i.paidKes + i.waivedKes, 0)),
-        ),
         h('td', { class: 'num' }, formatKes(d.items.reduce((s, i) => s + i.outstandingKes, 0))),
-        h('td'),
       ),
     ],
   });
@@ -276,13 +272,22 @@ function feesTable(d: PlanDetail, canWaive: boolean): HTMLElement {
   return dataTable({
     caption: P.feesCaption,
     hideCaption: true,
+    compact: true,
     rows: d.fees,
     empty: h('p', { class: 'muted' }, P.noFees),
     columns: [
-      { label: P.colNo, rowHeader: true, cell: (f) => P.lateFeeFor(f.itemSeq) },
-      { label: P.colDate, cell: (f) => formatDate(f.assessedOn) },
+      {
+        label: P.colNo,
+        rowHeader: true,
+        cell: (f) =>
+          h(
+            'span',
+            null,
+            P.lateFeeFor(f.itemSeq),
+            h('small', { class: 'muted block' }, formatDate(f.assessedOn)),
+          ),
+      },
       { label: P.colAmount, num: true, cell: (f) => formatKes(f.amountKes) },
-      { label: P.colPaid, num: true, cell: (f) => formatKes(f.paidKes) },
       {
         label: P.colLeft,
         num: true,
@@ -323,24 +328,35 @@ function paymentsTable(d: PlanDetail): HTMLElement {
   return dataTable({
     caption: P.paymentsCaption,
     hideCaption: true,
+    compact: true,
     rows: d.payments,
     empty: h('p', { class: 'muted' }, P.noPayments),
     columns: [
-      { label: P.colDate, rowHeader: true, cell: (p) => formatDateTime(p.receivedAt) },
-      { label: P.colReceipt, cell: (p) => h('a', { href: `#/receipt/${p.id}` }, p.receiptNo) },
-      { label: P.colAmount, num: true, cell: (p) => formatKes(p.amountKes) },
       {
-        label: P.colMethod,
-        cell: (p) => (p.isTest ? `${P.prompt}, ${P.testLabel}` : P.prompt),
+        label: P.colReceipt,
+        rowHeader: true,
+        cell: (p) =>
+          h(
+            'span',
+            null,
+            h('a', { href: `#/receipt/${p.id}` }, p.receiptNo),
+            h('small', { class: 'muted block' }, formatDateTime(p.receivedAt)),
+          ),
       },
       {
-        label: P.colApplied,
+        label: P.colAmount,
+        num: true,
         cell: (p) =>
-          p.isTest
-            ? '–'
-            : p.creditKes > 0
-              ? `${formatKes(p.allocatedKes)}; ${P.creditHeld(formatKes(p.creditKes))}`
-              : formatKes(p.allocatedKes),
+          h(
+            'span',
+            null,
+            formatKes(p.amountKes),
+            p.isTest
+              ? h('small', { class: 'muted block' }, P.testLabel)
+              : p.creditKes > 0
+                ? h('small', { class: 'muted block' }, P.creditHeld(formatKes(p.creditKes)))
+                : null,
+          ),
       },
     ],
   });

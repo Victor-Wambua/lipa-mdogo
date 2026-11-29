@@ -97,9 +97,13 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   await observe(page);
   const t0 = Date.now();
   await page.goto(URL_BASE + '/', { waitUntil: 'commit' });
-  await page.getByRole('heading', { name: 'Sign in' }).waitFor();
+  await page.getByRole('heading', { name: 'Sign in to the demo' }).waitFor();
   const signInPainted = Date.now() - t0;
-  await page.getByText('Ready.', { exact: true }).waitFor({ timeout: 120000 });
+  await page.waitForFunction(
+    () => performance.getEntriesByName('lipa:data-ready').length > 0,
+    null,
+    { timeout: 120000 },
+  );
   const demoReady = Date.now() - t0;
   const marks = await page.evaluate(() =>
     Object.fromEntries(
@@ -111,17 +115,17 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   );
   const tSign = Date.now();
   await page.getByLabel('Username').fill('owner');
-  await page.getByLabel('PIN').fill('135790');
+  await page.getByLabel('PIN').fill('246810');
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.locator('.glance').waitFor({ timeout: 120000 });
+  await page.locator('.glance').first().waitFor({ timeout: 120000 });
   const signInToOverview = Date.now() - tSign;
   // navigate between screens: how long a tap takes to show the next screen
   const nav = [];
   for (const [name, heading] of [
-    ['Collect', 'Collect'],
-    ['Money in', 'Money in'],
-    ['Billing', 'Billing'],
-    ['Overview', 'Overview'],
+    ['Plans', 'Plans'],
+    ['New plan', 'New plan'],
+    ['Inbox', 'Inbox'],
+    ['Today', 'Today'],
   ]) {
     const t = Date.now();
     await page.getByRole('link', { name, exact: true }).first().click();
