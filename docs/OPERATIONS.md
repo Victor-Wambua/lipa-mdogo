@@ -13,6 +13,11 @@ This project is a static demo. Nothing runs on a server that this project owns, 
 
 Nothing was deployed to Cloudflare or anywhere else. No Worker, database, DNS record, secret or paid resource was created. No other repository was written to.
 
+## Open items for the owner
+
+- Dependabot pull request #1 (actions group: checkout, upload-pages-artifact, deploy-pages) is green and **not merged**: the builder's merge was denied. Merge it or close it.
+- Upload `docs/social-preview.png` in Settings > General > Social preview.
+
 ## Gateway use
 
 The demo's default way of paying is an **in-browser simulator**: no request leaves the page. Two opt-in providers exist:
