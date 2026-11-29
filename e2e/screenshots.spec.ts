@@ -61,6 +61,7 @@ for (const scheme of SCHEMES) {
   for (const width of STATE_WIDTHS) {
     test(`designed states at ${width}px, ${scheme}`, async ({ page }) => {
       test.setTimeout(240_000);
+      page.setDefaultTimeout(15_000);
       await page.setViewportSize({ width, height: width < 500 ? 800 : 900 });
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
       await freshDemo(page);
@@ -117,6 +118,7 @@ for (const scheme of SCHEMES) {
 
       // payment states: confirming, and a success that needs a person (the exceptions queue)
       await go(page, '/plan/3?pay=1');
+      await page.getByLabel('Amount to pay').fill('1500');
       await page.getByLabel('Phone to send the prompt to').fill('0712 345 678');
       await page.getByRole('button', { name: 'Send the prompt' }).click();
       await expect(page.getByRole('heading', { name: /Confirming with M-Pesa/ })).toBeVisible();
@@ -125,12 +127,15 @@ for (const scheme of SCHEMES) {
         timeout: 30_000,
       });
       await shot(page, 'state-paid', width, scheme);
+      await go(page, '/plans');
       await go(page, '/plan/3?pay=1');
       await page.getByLabel(/Safaricom sandbox/).check();
       await shot(page, 'state-sandbox-gate', width, scheme);
       await page.getByLabel(/Simulator in this browser/).check();
       await page.getByLabel('Phone to send the prompt to').fill('0712 345 678');
-      await page.getByLabel('What the customer does').selectOption('callback_then_query_disagree');
+      await page
+        .getByLabel('What the customer does', { exact: true })
+        .selectOption('callback_then_query_disagree');
       await page.getByRole('button', { name: 'Send the prompt' }).click();
       await expect(
         page.getByRole('heading', { name: 'A person needs to look at this' }),
