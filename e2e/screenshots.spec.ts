@@ -78,7 +78,7 @@ for (const scheme of SCHEMES) {
       await page.getByRole('button', { name: 'Agree and create the plan' }).click();
       await expect(page.getByText(/does not match the customer’s number/)).toBeVisible();
       await shot(page, 'state-wrong-phone', width, scheme);
-      await go(page, '/plan/3');
+      await go(page, '/plan/6');
       await page.getByRole('button', { name: 'Ask to move a due date' }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await shot(page, 'state-dialog', width, scheme);
@@ -128,7 +128,7 @@ for (const scheme of SCHEMES) {
       await go(page, '/plan/3?pay=1');
       await page.getByLabel(/Safaricom sandbox/).check();
       await shot(page, 'state-sandbox-gate', width, scheme);
-      await page.getByLabel(/Safaricom sandbox/).uncheck();
+      await page.getByLabel(/Simulator in this browser/).check();
       await page.getByLabel('Phone to send the prompt to').fill('0712 345 678');
       await page.getByLabel('What the customer does').selectOption('callback_then_query_disagree');
       await page.getByRole('button', { name: 'Send the prompt' }).click();

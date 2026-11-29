@@ -82,6 +82,7 @@ export async function receiptPage(paymentId: number): Promise<RenderResult> {
             ? dataTable({
                 caption: D.applied,
                 hideCaption: true,
+                compact: true,
                 rows: r.lines,
                 columns: [
                   { label: 'For', rowHeader: true, cell: (l) => l.label },
@@ -130,6 +131,7 @@ export async function statementPage(planId: number): Promise<RenderResult> {
     dataTable({
       caption: S.plan.scheduleCaption,
       hideCaption: true,
+      compact: true,
       rows: d.items,
       columns: [
         {
@@ -164,6 +166,7 @@ export async function statementPage(planId: number): Promise<RenderResult> {
     dataTable({
       caption: S.plan.paymentsCaption,
       hideCaption: true,
+      compact: true,
       rows: d.payments.filter((p) => !p.isTest),
       empty: h('p', { class: 'muted' }, S.plan.noPayments),
       columns: [

@@ -89,6 +89,7 @@ function agreementView(q: Quote): HTMLElement {
     dataTable({
       caption: N.scheduleCaption,
       hideCaption: true,
+      compact: true,
       rows: q.schedule,
       columns: [
         {

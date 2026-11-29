@@ -24,8 +24,8 @@ export default defineConfig({
         ...(chrome ? { launchOptions: { executablePath: chrome } } : {}),
       },
     },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /flows\.spec\.ts/ },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /flows\.spec\.ts/ },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /(flows|keyboard|security)\.spec\.ts/ },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /(flows|keyboard|security)\.spec\.ts/ },
   ],
   webServer: {
     command: 'npm run build && npm run preview',

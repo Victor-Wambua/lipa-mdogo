@@ -602,12 +602,6 @@ tr.is-total td {
   table.is-cards th.num {
     text-align: left;
   }
-  table.is-cards td[data-label='']::before {
-    content: none;
-  }
-  table.is-cards td[data-label=''] {
-    display: block;
-  }
   table.is-cards tfoot tr {
     border-width: 2px;
   }

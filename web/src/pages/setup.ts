@@ -252,7 +252,7 @@ export async function setupPage(): Promise<RenderResult> {
             { label: T.colPrice, num: true, cell: (p) => formatKes(p.cashPriceKes) },
             { label: T.colOffered, cell: (p) => (p.active ? S.common.yes : S.common.no) },
             {
-              label: '',
+              label: 'Action',
               cell: (p) =>
                 button(T.edit, {
                   small: true,
@@ -286,7 +286,7 @@ export async function setupPage(): Promise<RenderResult> {
             },
             { label: T.colOffered, cell: (t) => (t.active ? S.common.yes : S.common.no) },
             {
-              label: '',
+              label: 'Action',
               cell: (t) =>
                 button(T.edit, {
                   small: true,

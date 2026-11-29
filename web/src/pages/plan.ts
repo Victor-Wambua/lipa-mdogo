@@ -297,7 +297,7 @@ function feesTable(d: PlanDetail, canWaive: boolean): HTMLElement {
             : formatKes(f.outstandingKes),
       },
       {
-        label: '',
+        label: 'Action',
         cell: (f) =>
           canWaive && f.outstandingKes > 0
             ? button(P.waiveFee, {

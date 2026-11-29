@@ -1,0 +1,17 @@
+HTTP 200 GET /api/health (server code, as a deployment would send it)
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+content-type: application/json
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: no-referrer
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: d29cb2847fd5
+
+HTTP 401 POST /api/auth/login (wrong credentials): no cookie is set on failure
+
+--- A session cookie, as sent after a successful sign-in (see server/app.ts, setCookie): HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=43200
+
+--- Built demo page (static host, policy in a meta tag):
+default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data:; connect-src &#39;self&#39; https://mpesa-gateway.victorwambua004.workers.dev https://gateway-sbx.victorwambua004.workers.dev; manifest-src &#39;self&#39;; worker-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;

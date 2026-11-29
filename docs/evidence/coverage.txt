@@ -1,0 +1,10 @@
+> node --import tsx --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include="shared/**/*.ts" --test-coverage-include="server/**/*.ts" --test-coverage-exclude="server/db/sqljs.ts" "tests/**/*.test.ts"
+  ✔ a lost answer, a server error and a timeout are "unknown outcome": the payment may exist (15.86925ms)
+▶ roles are enforced on the server, on every action
+✔ roles are enforced on the server, on every action (19.92825ms)
+ℹ tests 204
+ℹ pass 204
+ℹ fail 0
+ℹ server           |        |          |         | 
+ℹ shared           |        |          |         | 
+ℹ all files        |  98.77 |    91.83 |   97.14 | 
