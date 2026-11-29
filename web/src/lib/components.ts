@@ -193,7 +193,7 @@ export function dataTable<T>(opts: {
   if (typeof ResizeObserver === 'undefined') apply(window.innerWidth);
   else
     new ResizeObserver((entries) =>
-      apply(entries[0]?.contentRect.width ?? window.innerWidth),
+      requestAnimationFrame(() => apply(entries[0]?.contentRect.width ?? window.innerWidth)),
     ).observe(wrap);
   return wrap;
 }

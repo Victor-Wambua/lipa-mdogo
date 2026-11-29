@@ -32,6 +32,7 @@ Small shops already sell on instalments, with a notebook and trust. The schedule
 - **Everything was too tall on a phone.** A schedule as eight stacked cards made the plan unreadable at 390 px. Short tables of numbers now stay tables at every width, in a smaller type.
 - **200% text size overflowed one legend** at 320 px. Found by the reflow test, fixed in the risk legend.
 - **Main-thread time.** Lighthouse first scored performance 75 because seeding 63 days of history ran in a few long tasks (total blocking time 1,290 ms on the lab's slowed CPU). Yielding to the main thread between days cut it to 30 ms and the score to 100.
+- **A resize loop only WebKit reported.** The navigation bar and the table layout both changed layout inside their own `ResizeObserver` callback. Chromium and Firefox stayed quiet; WebKit raised a page error in CI on one run. Both now apply the change on the next frame.
 - **A shared port.** Other builders were using Vite's default preview port, so this project moved to its own ports to be sure tests hit its own build.
 - **A dependency licence.** Lighthouse 13 brings in a build plugin under a fair-source licence. It is a measurement tool that never ships; it is listed as a dev-only exception with the reason instead of being hidden.
 
