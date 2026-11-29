@@ -305,7 +305,7 @@ describe('payments and the allocation rule, end to end', () => {
       db,
       'SELECT kind, status, amount_kes FROM exceptions',
     );
-    assert.deepEqual(ex, { kind: 'credit_held', status: 'open', amount_kes: 2_500 });
+    assert.deepEqual({ ...ex }, { kind: 'credit_held', status: 'open', amount_kes: 2_500 });
     assert.ok(verifyBooks(db).ok);
   });
 
