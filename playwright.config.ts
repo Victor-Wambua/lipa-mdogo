@@ -24,8 +24,17 @@ export default defineConfig({
         ...(chrome ? { launchOptions: { executablePath: chrome } } : {}),
       },
     },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /(flows|keyboard|security)\.spec\.ts/ },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /(flows|keyboard|security)\.spec\.ts/ },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+      testMatch: /(flows|keyboard|security)\.spec\.ts/,
+    },
+    // Safari does not Tab to links unless a setting is changed (it uses Option+Tab), so the keyboard spec is not run on WebKit.
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+      testMatch: /(flows|security)\.spec\.ts/,
+    },
   ],
   webServer: {
     command: 'npm run build && npm run preview',

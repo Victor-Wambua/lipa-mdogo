@@ -114,3 +114,23 @@ test('reduced motion, forced colours and dark mode all render the plan page', as
     await expect(page.getByRole('heading', { name: 'Schedule' })).toBeVisible();
   }
 });
+
+test('rotating the phone keeps what was typed and the page state', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await freshDemo(page);
+  await signInAs(page, 'attendant');
+  await page.goto('/#/new?customer=1&product=1&template=1');
+  await expect(page.locator('.agreement')).toBeVisible();
+  await page.getByLabel('Customer’s phone number').fill('0700 000 101');
+  await page.getByLabel(/The customer has read/).check();
+  await page.setViewportSize({ width: 800, height: 390 });
+  await expect(page.getByLabel('Customer’s phone number')).toHaveValue('0700 000 101');
+  await expect(page.getByLabel(/The customer has read/)).toBeChecked();
+  const m = await page.evaluate(() => ({
+    sw: document.documentElement.scrollWidth,
+    cw: document.documentElement.clientWidth,
+  }));
+  expect(m.sw).toBeLessThanOrEqual(m.cw);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.locator('.agreement')).toBeVisible();
+});

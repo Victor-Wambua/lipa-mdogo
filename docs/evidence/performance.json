@@ -1,60 +1,60 @@
 {
-  "measuredAt": "2026-11-29T09:06:00.223Z",
+  "measuredAt": "2026-11-29T10:07:39.735Z",
   "viewport": "390x844 @2x, mobile emulation",
   "bundle": {
-    "shellJsGzip": 88367,
-    "shellJsRaw": 280975,
-    "cssGzip": 5569,
+    "shellJsGzip": 88356,
+    "shellJsRaw": 280951,
+    "cssGzip": 5543,
     "wasmGzip": 337237,
-    "htmlGzip": 788,
-    "firstLoadGzip": 432515,
-    "firstLoadWithoutWasmGzip": 95278
+    "htmlGzip": 789,
+    "firstLoadGzip": 432479,
+    "firstLoadWithoutWasmGzip": 95242
   },
   "results": {
     "unthrottled": {
-      "signInPaintedMs": 57,
-      "demoReadyMs": 373,
-      "signInToOverviewMs": 268,
+      "signInPaintedMs": 49,
+      "demoReadyMs": 657,
+      "signInToOverviewMs": 247,
       "screenChangeMs": [
-        47,
-        59,
-        54,
-        47
+        49,
+        65,
+        46,
+        52
       ],
       "vitals": {
-        "lcp": 60,
+        "lcp": 52,
         "cls": 0,
         "inp": 32
       },
       "marks": {
-        "lipa:start": 30,
-        "lipa:wasm-ready": 80,
-        "lipa:data-ready": 369
+        "lipa:start": 27,
+        "lipa:wasm-ready": 75,
+        "lipa:data-ready": 640
       },
-      "transferBytesFirstLoad": 431687
+      "transferBytesFirstLoad": 431650
     },
     "cpu4x-slow4g": {
-      "signInPaintedMs": 1002,
-      "demoReadyMs": 3985,
-      "signInToOverviewMs": 346,
+      "signInPaintedMs": 992,
+      "demoReadyMs": 4141,
+      "signInToOverviewMs": 282,
       "screenChangeMs": [
-        98,
-        76,
         101,
-        116
+        68,
+        116,
+        121
       ],
       "vitals": {
-        "lcp": 868,
+        "lcp": 876,
         "cls": 0,
         "inp": 56
       },
       "marks": {
-        "lipa:start": 804,
-        "lipa:wasm-ready": 2604,
-        "lipa:data-ready": 3974
+        "lipa:start": 808,
+        "lipa:wasm-ready": 2610,
+        "lipa:data-ready": 4128
       },
-      "transferBytesFirstLoad": 431687
+      "transferBytesFirstLoad": 431650
     },
-    "offlineReloadWithSessionMs": 189
+    "offlineReloadWithSessionMs": 131
   }
 }

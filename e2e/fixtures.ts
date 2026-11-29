@@ -31,6 +31,12 @@ export { expect };
 /** A visit that starts from the seeded demo: browser storage cleared, then the page loaded again. */
 export async function freshDemo(page: Page): Promise<void> {
   await page.goto('/');
+  // Let the first load finish, so clearing storage and loading again never aborts a download in flight.
+  await page.waitForFunction(
+    () => performance.getEntriesByName('lipa:data-ready').length > 0,
+    null,
+    { timeout: 60_000 },
+  );
   await page.evaluate(async () => {
     localStorage.clear();
     sessionStorage.clear();

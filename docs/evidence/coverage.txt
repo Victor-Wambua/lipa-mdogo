@@ -1,10 +1,52 @@
-> node --import tsx --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include="shared/**/*.ts" --test-coverage-include="server/**/*.ts" --test-coverage-exclude="server/db/sqljs.ts" "tests/**/*.test.ts"
-  ✔ a lost answer, a server error and a timeout are "unknown outcome": the payment may exist (15.86925ms)
-▶ roles are enforced on the server, on every action
-✔ roles are enforced on the server, on every action (19.92825ms)
-ℹ tests 204
-ℹ pass 204
-ℹ fail 0
-ℹ server           |        |          |         | 
-ℹ shared           |        |          |         | 
-ℹ all files        |  98.77 |    91.83 |   97.14 | 
+tests 204
+pass 204
+fail 0
+file             | line % | branch % | funcs % | uncovered lines
+server           |        |          |         | 
+ app.ts          |  96.90 |    91.20 |   93.65 | 60 105 351-353 366 392 406-408 413-421
+ auth.ts         |  99.08 |    96.92 |  100.00 | 85-86
+ config.ts       | 100.00 |   100.00 |  100.00 | 
+ db              |        |          |         | 
+  core.ts        | 100.00 |    92.31 |  100.00 | 
+  nodeSqlite.ts  | 100.00 |   100.00 |  100.00 | 
+  schema.ts      | 100.00 |    62.50 |  100.00 | 
+ domain          |        |          |         | 
+  audit.ts       | 100.00 |   100.00 |  100.00 | 
+  books.ts       | 100.00 |   100.00 |  100.00 | 
+  changes.ts     |  99.42 |    94.34 |  100.00 | 73-74
+  clock.ts       | 100.00 |   100.00 |  100.00 | 
+  day.ts         |  99.54 |    93.18 |  100.00 | 46
+  journal.ts     |  91.67 |    69.57 |  100.00 | 9-10 17-22
+  ledger.ts      | 100.00 |    95.28 |  100.00 | 
+  payRequests.ts |  97.78 |    86.92 |  100.00 | 118 125-126 267-273
+  plans.ts       |  98.67 |    85.71 |  100.00 | 173 178-181 188 207
+  reports.ts     |  96.65 |    84.50 |   97.87 | 221-226 316-320 327 350-351 366-367 373-375 430-431 440-442 448-449
+  scope.ts       |  89.29 |   100.00 |   75.00 | 14-16
+  setup.ts       |  99.24 |    90.57 |  100.00 | 14-15
+ gateway         |        |          |         | 
+  client.ts      | 100.00 |   100.00 |   91.67 | 
+  simulator.ts   | 100.00 |    98.55 |  100.00 | 
+ lib             |        |          |         | 
+  crypto.ts      | 100.00 |    80.95 |  100.00 | 
+  errors.ts      | 100.00 |   100.00 |  100.00 | 
+  validate.ts    | 100.00 |   100.00 |  100.00 | 
+ seed            |        |          |         | 
+  demoPinHash.ts | 100.00 |   100.00 |  100.00 | 
+  seed.ts        |  99.77 |    96.77 |  100.00 | 276
+shared           |        |          |         | 
+ accounts.ts     | 100.00 |   100.00 |  100.00 | 
+ agreement.ts    |  98.86 |    75.00 |  100.00 | 46
+ allocation.ts   | 100.00 |    96.15 |  100.00 | 
+ gateway.ts      |  98.99 |    85.71 |  100.00 | 60
+ lateFee.ts      | 100.00 |   100.00 |  100.00 | 
+ money.ts        | 100.00 |    88.24 |   85.71 | 
+ permissions.ts  | 100.00 |   100.00 |  100.00 | 
+ phone.ts        | 100.00 |   100.00 |  100.00 | 
+ release.ts      | 100.00 |   100.00 |  100.00 | 
+ reminders.ts    | 100.00 |    77.78 |  100.00 | 
+ reschedule.ts   | 100.00 |   100.00 |  100.00 | 
+ risk.ts         | 100.00 |   100.00 |  100.00 | 
+ schedule.ts     | 100.00 |    97.44 |   85.71 | 
+ settlement.ts   | 100.00 |   100.00 |  100.00 | 
+ time.ts         | 100.00 |    75.86 |   82.61 | 
+all files        |  98.77 |    91.85 |   97.14 | 

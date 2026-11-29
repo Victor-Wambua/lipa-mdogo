@@ -114,7 +114,7 @@ export async function inboxPage(): Promise<RenderResult> {
                 `${code(r.plan_id)?.code ?? ''} · ${code(r.plan_id)?.customerName ?? ''}`,
               ),
           },
-          { label: S.plan.requestsTitle, cell: (r) => S.plan.reqKind[r.kind] },
+          { label: 'Kind', cell: (r) => S.plan.reqKind[r.kind] },
           {
             label: 'Detail',
             cell: (r) =>
