@@ -19,6 +19,31 @@
 .demo-bar .cluster {
   align-items: baseline;
 }
+.demo-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.demo-line p {
+  min-width: 0;
+}
+.demo-details {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: var(--rule-w) solid var(--rule-strong);
+}
+.demo-details ol {
+  display: grid;
+  gap: var(--s2);
+  padding-left: 1.25rem;
+  max-width: 70ch;
+  font-size: var(--step-0);
+}
+.demo-try-h {
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+}
 
 .top {
   display: flex;
@@ -801,25 +826,6 @@ pre.draft {
   }
 }
 
-.try {
-  border: var(--rule-w) solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.try summary {
-  cursor: pointer;
-  padding: var(--s3) var(--s4);
-  font-weight: 600;
-  min-height: var(--hit);
-  display: flex;
-  align-items: center;
-}
-.try ol {
-  padding: 0 var(--s4) var(--s4) 2.25rem;
-  display: grid;
-  gap: var(--s2);
-}
-
 /* ---- forced colors / contrast ---------------------------------------------------------------------- */
 @media (forced-colors: active) {
   .btn,
@@ -872,18 +878,6 @@ pre.draft {
 }
 
 /* ---- refinements from the first design review --------------------------------------------------- */
-.try-panel {
-  margin-top: var(--s2);
-  padding-top: var(--s2);
-  border-top: var(--rule-w) solid var(--rule-strong);
-}
-.try-panel ol {
-  display: grid;
-  gap: var(--s2);
-  padding-left: 1.25rem;
-  max-width: 70ch;
-  font-size: var(--step-0);
-}
 #page-title:focus,
 main:focus,
 .progress:focus,
@@ -906,10 +900,6 @@ main:focus,
   font-size: var(--step--1);
   font-weight: 400;
   margin-top: var(--s1);
-}
-.demo-bar .cluster > p {
-  flex: 1 1 14rem;
-  min-width: 0;
 }
 .who .btn {
   white-space: nowrap;
@@ -1083,18 +1073,6 @@ th a {
     border-top: 2px solid var(--ink);
     padding-top: var(--s3);
   }
-}
-.clock {
-  margin-top: var(--s2);
-  padding-top: var(--s2);
-  border-top: var(--rule-w) solid var(--rule-strong);
-}
-.clock-date {
-  max-width: none;
-}
-.clock-note {
-  font-size: var(--step--1);
-  max-width: none;
 }
 .fold {
   border: var(--rule-w) solid var(--rule-strong);

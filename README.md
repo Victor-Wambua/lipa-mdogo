@@ -19,7 +19,7 @@ This is a demonstration. Every name, number and shilling is invented, nothing mo
 ## Try this (about five minutes)
 
 1. Sign in as **Attendant**. New plan: Amina Demo, smartphone (KES 18,000), the phone plan (20% down, 6 weekly instalments). Read the agreement, type her number (0700 000 101), confirm.
-2. Sign in as **Customer (Amina)**. Open the plan and pay the deposit by prompt. Watch "Confirming" turn into "Paid".
+2. Sign in as **Customer (Amina)**. She already has a solar-kit plan waiting for its deposit, and the phone plan you just made is there too. Open one and pay the deposit by prompt. Watch "Confirming" turn into "Paid".
 3. Sign in as **Owner**. Move the labelled **demo clock** forward ten days. See the grace days pass and one capped late fee appear.
 4. As Attendant, ask to move a due date. As Owner, approve it in the Inbox. The old dates stay on record.
 5. As Owner, open Today: portfolio at risk in three late buckets, as shillings and percentages.

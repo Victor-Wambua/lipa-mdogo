@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { expect, freshDemo, signInAs, test } from './fixtures.ts';
+import { expect, freshDemo, openDemoDetails, signInAs, test } from './fixtures.ts';
 
 /**
  * Runs axe (WCAG 2.2 A and AA rules plus best practice) on every view at 320 and 1440 CSS px, in light and
@@ -31,7 +31,7 @@ const VIEWS: Record<string, string[]> = {
   ],
   attendant: ['/', NEW_PLAN, '/plans'],
   viewer: ['/', '/plans', '/records', '/inbox'],
-  amina: ['/', '/plan/2', '/plan/2?pay=1'],
+  amina: ['/', '/plan/2', '/plan/17?pay=1'],
 };
 
 const results: {
@@ -98,6 +98,8 @@ for (const width of WIDTHS) {
           await scan(role, '/plan/3 (pay form open)');
           await page.getByText('Versions of the schedule').click();
           await scan(role, '/plan/3 (versions open)');
+          await openDemoDetails(page);
+          await scan(role, '/plan/3 (demo details open)');
         }
         await page.getByRole('button', { name: 'Sign out' }).click();
         await expect(page.getByRole('heading', { name: 'Sign in to the demo' })).toBeVisible();

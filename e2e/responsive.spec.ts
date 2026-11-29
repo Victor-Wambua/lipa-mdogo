@@ -29,7 +29,7 @@ for (const width of WIDTHS) {
         const small = await page.evaluate(() =>
           [
             ...document.querySelectorAll(
-              'main button, main a.btn, main input:not([type=checkbox]):not([type=radio]), main select, nav a',
+              'main button, .demo-bar button, main a.btn, main input:not([type=checkbox]):not([type=radio]), main select, nav a',
             ),
           ]
             .filter((el) => el.getClientRects().length > 0)

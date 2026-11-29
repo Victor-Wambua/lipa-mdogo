@@ -1,4 +1,12 @@
-import { expect, freshDemo, payWithSimulator, signInAs, signOut, test } from './fixtures.ts';
+import {
+  expect,
+  freshDemo,
+  openDemoDetails,
+  payWithSimulator,
+  signInAs,
+  signOut,
+  test,
+} from './fixtures.ts';
 
 /**
  * The guided "Try this" path, completed end to end in a real browser: the attendant creates a plan and the
@@ -50,6 +58,7 @@ test('the Try this path from the counter to the certificate', async ({ page, err
   // 3. Owner: move the clock ten days; the grace days pass and one capped late fee is charged.
   await signInAs(page, 'owner');
   await page.goto(planUrl);
+  await openDemoDetails(page);
   await page.getByRole('button', { name: /Move forward 7 days/ }).click();
   await expect(page.locator('.toast').first()).toContainText('The demo date is now');
   for (let i = 0; i < 3; i += 1) {
@@ -125,6 +134,7 @@ test('a reload keeps the demo state, and Reset demo restores the starting data',
   test.setTimeout(120_000);
   await freshDemo(page);
   await signInAs(page, 'owner');
+  await openDemoDetails(page);
   const before = await page.locator('#demo-date').textContent();
   await page.getByRole('button', { name: /Move forward 7 days/ }).click();
   // wait for the date to change: the first value on screen is the one from before the click
@@ -132,13 +142,15 @@ test('a reload keeps the demo state, and Reset demo restores the starting data',
   const moved = await page.locator('#demo-date').textContent();
   await page.reload();
   await expect(page.locator('#demo-date')).toHaveText(moved as string);
+  await openDemoDetails(page);
   await page.getByRole('button', { name: 'Reset demo' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Reset demo' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in to the demo' })).toBeVisible({
     timeout: 30_000,
   });
   await signInAs(page, 'owner');
-  await expect(page.getByText('real date')).toBeVisible();
+  await expect(page.locator('#demo-date')).toBeVisible();
+  await expect(page.locator('.demo-clock-line')).not.toContainText('ahead');
   expect(errors).toEqual([]);
 });
 
@@ -148,4 +160,23 @@ test('no request leaves the page except to its own origin', async ({ page, hosts
   await page.getByRole('link', { name: 'Plans' }).first().click();
   await expect(page.locator('#page-title')).toHaveText('Plans');
   expect([...hosts]).toEqual(['localhost:4271']);
+});
+
+test('the customer pays a deposit on her own seeded plan at 390 px, with no counter step first', async ({
+  page,
+  errors,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await freshDemo(page);
+  await signInAs(page, 'amina');
+  await expect(page.getByRole('heading', { name: 'My plans' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Solar lighting kit/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Pay now' }).first().click();
+  await expect(page.getByLabel('Amount to pay')).toHaveValue('1425');
+  await payWithSimulator(page);
+  await page.getByRole('link', { name: 'View the receipt' }).click();
+  await expect(page.locator('#page-title')).toContainText('Receipt R-');
+  await expect(page.locator('main')).toContainText('Deposit');
+  expect(errors).toEqual([]);
 });

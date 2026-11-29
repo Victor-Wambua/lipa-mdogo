@@ -91,7 +91,7 @@ export async function payPanel(c: PayContext): Promise<HTMLElement> {
                 { class: 'btn btn--primary', href: `#/receipt/${view.paymentId}` },
                 P.viewReceipt,
               ),
-              button(S.common.back, { onclick: () => refresh() }),
+              button(P.backToPlan, { onclick: () => refresh() }),
             )
           : null,
         bad
@@ -373,7 +373,7 @@ export async function payPanel(c: PayContext): Promise<HTMLElement> {
 
   const resumable = existing.find((r) => r.status === 'pending' || r.status === 'creating');
   append(root, [
-    h('h2', { id: 'pay-h' }, P.title),
+    h('h2', { id: 'pay-h', class: 'sr-only' }, P.title),
     h('p', { class: 'muted' }, P.lead),
     !navigator.onLine
       ? notice('warn', null, 'You are offline. Connect to the internet to send a prompt.')

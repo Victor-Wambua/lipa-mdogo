@@ -83,6 +83,11 @@ small {
   border-radius: 2px;
 }
 
+/* Author display rules (grid, flex) must not override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

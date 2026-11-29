@@ -3,6 +3,18 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The demo bar is one line on a phone, with a Details button holding the full note, the demo clock controls, Try this, Reset demo and Source.
+- The customer account has a seeded active plan (solar kit, deposit due today), so the guided customer path needs no counter step first.
+
+### Fixed
+
+- The pay form no longer stays on screen under the progress panel after a prompt is sent (the `hidden` attribute lost to a display rule).
+- The pay panel title is no longer shown twice.
+
 ## [0.1.0] - 2026-11-29
 
 First release: a working demo and the server code behind it.

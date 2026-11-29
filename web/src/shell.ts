@@ -79,60 +79,59 @@ export function buildShell(demo: Demo, onSignedOut: () => void): Shell {
   const who = h('div', { class: 'who' });
   const frame = h('div', { class: 'frame' }, nav, outlet);
 
-  const tryPanel = h(
+  // The demo bar is one line: what this is, the demo date, and a Details button. Everything else sits behind it.
+  const demoLabel = h('span', null, h('strong', null, S.demo.label), ' · ', S.demo.short);
+  const clockLine = h('span', { class: 'demo-clock-line', hidden: true });
+  const clockBox = h('div', {
+    class: 'clock stack-s',
+    hidden: true,
+    role: 'group',
+    'aria-label': S.demo.clockLabel,
+  });
+  const detailsPanel = h(
     'div',
-    { id: 'try-panel', class: 'try-panel', hidden: true },
-    h('ol', null, ...S.demo.steps.map((s) => h('li', null, s))),
+    { id: 'demo-details', class: 'demo-details stack-s', hidden: true },
+    h('p', null, S.demo.statement),
+    clockBox,
+    h('h2', { class: 'demo-try-h' }, S.demo.tryTitle),
+    h('ol', null, ...S.demo.steps.map((step) => h('li', null, step))),
+    h(
+      'div',
+      { class: 'cluster' },
+      button(S.demo.reset, {
+        small: true,
+        onclick: () =>
+          confirmDialog(
+            S.demo.resetConfirmTitle,
+            [h('p', null, S.demo.resetConfirmBody)],
+            S.demo.reset,
+            () => demo.reset(),
+            true,
+          ),
+      }),
+      h('a', { href: 'https://github.com/Victor-Wambua/lipa-mdogo' }, S.footer.source),
+    ),
   );
-  const tryToggle = h(
+  const detailsToggle = h(
     'button',
     {
       type: 'button',
       class: 'btn btn--small',
       'aria-expanded': 'false',
-      'aria-controls': 'try-panel',
+      'aria-controls': 'demo-details',
       onclick: () => {
-        const open = tryToggle.getAttribute('aria-expanded') !== 'true';
-        tryToggle.setAttribute('aria-expanded', String(open));
-        tryPanel.hidden = !open;
+        const open = detailsToggle.getAttribute('aria-expanded') !== 'true';
+        detailsToggle.setAttribute('aria-expanded', String(open));
+        detailsPanel.hidden = !open;
       },
     },
-    S.demo.tryTitle,
+    S.demo.details,
   );
-
-  const clockBox = h('div', {
-    class: 'clock',
-    hidden: true,
-    role: 'group',
-    'aria-label': S.demo.clockLabel,
-  });
   const demoBar = h(
     'aside',
     { class: 'demo-bar no-print', 'aria-label': 'About this demo' },
-    h(
-      'div',
-      { class: 'cluster' },
-      h('p', null, h('strong', null, 'Demo. '), S.demo.statement),
-      h(
-        'div',
-        { class: 'cluster' },
-        tryToggle,
-        button(S.demo.reset, {
-          small: true,
-          onclick: () =>
-            confirmDialog(
-              S.demo.resetConfirmTitle,
-              [h('p', null, S.demo.resetConfirmBody)],
-              S.demo.reset,
-              () => demo.reset(),
-              true,
-            ),
-        }),
-        h('a', { href: 'https://github.com/Victor-Wambua/lipa-mdogo' }, S.footer.source),
-      ),
-    ),
-    clockBox,
-    tryPanel,
+    h('div', { class: 'demo-line' }, h('p', null, demoLabel, clockLine), detailsToggle),
+    detailsPanel,
   );
 
   const top = h(
@@ -188,22 +187,25 @@ export function buildShell(demo: Demo, onSignedOut: () => void): Shell {
     ).observe(nav);
   }
 
-  /** The labelled demo clock: always shows the demo date; the owner can move it forward. */
+  /** The labelled demo clock: always shows the demo date on the bar; the owner can move it forward under Details. */
   function refreshClock(): void {
     const me = current();
     if (!me?.demo) {
+      demoLabel.hidden = false;
+      clockLine.hidden = true;
       clockBox.hidden = true;
       return;
     }
+    // Signed in: the one line is the demo clock itself, labelled as such.
+    demoLabel.hidden = true;
+    clockLine.hidden = false;
     clockBox.hidden = false;
-    const moves = [1, 7, 30];
-    const status = h(
-      'p',
-      { class: 'clock-date', role: 'status' },
+    clockLine.replaceChildren(
       h('strong', null, `${S.demo.clockLabel}: `),
       h('span', { id: 'demo-date' }, formatDateLong(me.today)),
-      ` (${S.demo.clockAhead(me.demoOffsetDays)})`,
+      me.demoOffsetDays > 0 ? ` (+${me.demoOffsetDays} d)` : '',
     );
+    const moves = [1, 7, 30];
     const controls =
       me.user.role === 'owner'
         ? h(
@@ -237,8 +239,13 @@ export function buildShell(demo: Demo, onSignedOut: () => void): Shell {
           )
         : null;
     clockBox.replaceChildren(
-      h('div', { class: 'cluster' }, status, controls),
-      h('p', { class: 'muted clock-note' }, S.demo.clockNote),
+      h('h2', { class: 'demo-try-h' }, S.demo.clockLabel),
+      h(
+        'p',
+        null,
+        `${formatDateLong(me.today)} (${S.demo.clockAhead(me.demoOffsetDays)}). ${S.demo.clockNote}`,
+      ),
+      ...(controls ? [controls] : []),
     );
   }
 

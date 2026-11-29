@@ -234,6 +234,8 @@ const SCRIPTS: PlanScript[] = [
   { who: 'zawadi', product: 'solar', template: 'solar', start: 20, pays: 'on-time' },
   { who: 'kiprop', product: 'mattress', template: 'furniture', start: 25, pays: 'on-time' },
   { who: 'faith', product: 'phone', template: 'phone', start: 50, pays: 'on-time' },
+  // Amina's own plan, agreed today with its deposit still unpaid: the customer's guided path starts here.
+  { who: 'amina', product: 'solar', template: 'solar', start: HISTORY_DAYS, pays: [] },
 ];
 
 export async function seedDemo(db: Db, opts: SeedOptions): Promise<{ firstDay: string }> {

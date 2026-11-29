@@ -66,10 +66,13 @@ export const S = {
   demo: {
     statement:
       'Invented data. Simulated: the shop, customers, M-Pesa prompt and clock. Real: the code and the money rules. Stays in this browser.',
+    label: 'Demo',
+    short: 'invented data',
+    details: 'Details',
     tryTitle: 'Try this',
     steps: [
       'Sign in as the Attendant. Choose New plan: Amina Demo, the smartphone (KES 18,000) and the phone plan (20% down, 6 weekly instalments). Read the agreement, type her number (0700 000 101), and confirm.',
-      'Sign in as the Customer (Amina). Open the new plan, pay the deposit by prompt with the in-browser simulator, and watch Confirming turn into Paid.',
+      'Sign in as the Customer (Amina). She already has a plan waiting for its deposit (the solar kit), and the phone plan you just made is there too. Open one, choose Pay now, and pay the deposit by prompt with the in-browser simulator. Watch Confirming turn into Paid.',
       'Sign in as the Owner. In the demo bar, move the clock forward 10 days. See the grace days, then the capped late fee on the plan.',
       'As the Attendant, record a request to move a due date. As the Owner, open the Inbox and approve it. The old dates stay on record.',
       'As the Owner, open Today and read the portfolio at risk: plans and shillings in each late bucket.',
@@ -373,6 +376,7 @@ export const S = {
     paid: 'Paid',
     paidLine: (kes: string, receipt: string) => `${kes} received. Receipt ${receipt}.`,
     viewReceipt: 'View the receipt',
+    backToPlan: 'Back to the plan',
     again: 'Pay again',
     failed: 'Not paid',
     needsPerson: 'A person needs to look at this',

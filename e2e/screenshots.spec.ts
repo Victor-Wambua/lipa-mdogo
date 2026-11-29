@@ -1,6 +1,6 @@
 import { mkdirSync, statSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { expect, freshDemo, signInAs, signOut, test } from './fixtures.ts';
+import { expect, freshDemo, openDemoDetails, signInAs, signOut, test } from './fixtures.ts';
 
 /**
  * Evidence for docs/ACCEPTANCE.md and docs/UX-REVIEW.md: the core views at every width in the quality bar,
@@ -144,8 +144,11 @@ for (const scheme of SCHEMES) {
       await go(page, '/inbox');
       await shot(page, 'inbox-exceptions', width, scheme);
       await go(page, '/');
+      await openDemoDetails(page);
+      await shot(page, 'state-demo-details', width, scheme);
       await page.getByRole('button', { name: /Move forward 30 days/ }).click();
       await expect(page.locator('.toast').first()).toBeVisible();
+      await page.getByRole('button', { name: 'Details', exact: true }).click();
       await go(page, '/');
       await shot(page, 'today-after-clock', width, scheme);
       await signOut(page);
@@ -158,6 +161,14 @@ for (const scheme of SCHEMES) {
       await signInAs(page, 'amina');
       await go(page, '/plan/2');
       await shot(page, 'customer-plan', width, scheme);
+      await go(page, '/plan/17?pay=1');
+      await shot(page, 'customer-pay', width, scheme);
+      await page.getByLabel('Phone to send the prompt to').fill('0712 345 678');
+      await page.getByRole('button', { name: 'Send the prompt' }).click();
+      await expect(page.getByRole('heading', { name: 'Paid', exact: true })).toBeVisible({
+        timeout: 30_000,
+      });
+      await shot(page, 'customer-paid', width, scheme);
       await go(page, '/inbox');
       await shot(page, 'state-forbidden', width, scheme);
     });

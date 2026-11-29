@@ -72,3 +72,10 @@ export async function payWithSimulator(page: Page, amount?: string): Promise<voi
     timeout: 30_000,
   });
 }
+
+/** Opens the demo bar's Details panel (the full note, Try this, Reset demo and the demo clock), if it is closed. */
+export async function openDemoDetails(page: Page): Promise<void> {
+  const toggle = page.getByRole('button', { name: 'Details', exact: true });
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  await expect(page.locator('#demo-details')).toBeVisible();
+}

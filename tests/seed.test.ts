@@ -76,4 +76,21 @@ describe('demo seed', () => {
     );
     assert.ok(scalar(db, 'SELECT COUNT(*) FROM fees', [], 0) >= 3);
   });
+
+  it('gives the customer account an active plan with its deposit due today, so her guided path needs no counter step', async () => {
+    const db = await seeded();
+    const row = db
+      .prepare(
+        `SELECT p.id, p.status, p.code, c.name,
+              (SELECT due_date FROM item_due_dates d JOIN schedule_items i ON i.id = d.item_id WHERE i.plan_id = p.id AND i.seq = 0) AS deposit_due,
+              (SELECT COALESCE(SUM(a.amount_kes),0) FROM allocations a JOIN schedule_items i ON i.id = a.item_id WHERE i.plan_id = p.id) AS paid
+         FROM plans p JOIN customers c ON c.id = p.customer_id JOIN users u ON u.customer_id = c.id
+        WHERE u.username = 'amina' AND p.status = 'active'`,
+      )
+      .get() as { status: string; deposit_due: string; paid: number; name: string };
+    assert.equal(row.name, 'Amina Demo');
+    assert.equal(row.status, 'active');
+    assert.equal(row.deposit_due, '2026-11-28');
+    assert.equal(row.paid, 0);
+  });
 });
