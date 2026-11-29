@@ -206,7 +206,7 @@ describe('term validation', () => {
       instalments: 26,
     },
     'a total over the maximum': { cashPriceKes: 10_000_000, planFeeKes: 1 },
-  } as Record<string, Partial<PlanTerms>>)) {
+  } as unknown as Record<string, Partial<PlanTerms>>)) {
     it(`refuses ${name}`, () => {
       assert.ok(validateTerms({ ...ok, ...bad } as PlanTerms));
       assert.throws(() => buildSchedule({ ...ok, ...bad } as PlanTerms), RangeError);
