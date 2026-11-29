@@ -93,7 +93,7 @@ for (const width of WIDTHS) {
           await scan(role, '/plan/3 (dialog)');
           await page.keyboard.press('Escape');
           await page.goto('/#/plan/3');
-          await page.getByText('Pay by M-Pesa prompt').click();
+          await page.locator('summary', { hasText: 'Pay by M-Pesa prompt' }).click();
           await page.getByLabel('Amount to pay').waitFor();
           await scan(role, '/plan/3 (pay form open)');
           await page.getByText('Versions of the schedule').click();

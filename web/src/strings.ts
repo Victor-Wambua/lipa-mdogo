@@ -65,7 +65,7 @@ export const S = {
   },
   demo: {
     statement:
-      'Simulated: the shop, the customers, the M-Pesa prompt and the clock. Real: the code, the database rules and the money arithmetic. Your changes stay in this browser.',
+      'Invented data. Simulated: the shop, customers, M-Pesa prompt and clock. Real: the code and the money rules. Stays in this browser.',
     tryTitle: 'Try this',
     steps: [
       'Sign in as the Attendant. Choose New plan: Amina Demo, the smartphone (KES 18,000) and the phone plan (20% down, 6 weekly instalments). Read the agreement, type her number (0700 000 101), and confirm.',
@@ -81,8 +81,7 @@ export const S = {
       'This deletes everything you changed in this browser and restores the starting data. Nothing else is affected.',
     notSaved: 'This browser is not saving the demo, so it will start again when you close the tab.',
     clockLabel: 'Demo clock',
-    clockNote:
-      'Demo only: the date in this demo can be moved forward so you can see late fees without waiting.',
+    clockNote: 'Demo only: moves the date forward to show late fees without waiting.',
     clockMove: 'Move forward',
     clockDays: (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`,
     clockAhead: (n: number) => (n === 0 ? 'real date' : `${n} ${n === 1 ? 'day' : 'days'} ahead`),

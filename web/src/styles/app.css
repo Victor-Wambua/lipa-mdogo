@@ -1051,12 +1051,15 @@ th a {
 }
 .risk-legend li {
   display: grid;
-  grid-template-columns: 0.9rem 1fr auto;
-  grid-template-areas: 'sw label amount' 'sw label sub';
+  grid-template-columns: 0.9rem minmax(0, 1fr);
+  grid-template-areas: 'sw label' 'sw amount' 'sw sub';
   column-gap: var(--s3);
-  align-items: baseline;
   padding: var(--s2) 0;
   border-bottom: var(--rule-w) solid var(--rule);
+}
+.risk-legend li .num {
+  text-align: left;
+  white-space: normal;
 }
 .risk-legend .swatch {
   grid-area: sw;
@@ -1082,14 +1085,9 @@ th a {
     gap: var(--s4);
   }
   .risk-legend li {
-    grid-template-columns: 0.9rem 1fr;
-    grid-template-areas: 'sw label' 'sw amount' 'sw sub';
     border-bottom: 0;
     border-top: 2px solid var(--ink);
     padding-top: var(--s3);
-  }
-  .risk-legend li > span.num {
-    text-align: left;
   }
 }
 .clock {

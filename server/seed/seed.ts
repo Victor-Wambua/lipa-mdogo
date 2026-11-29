@@ -404,7 +404,6 @@ export async function seedDemo(db: Db, opts: SeedOptions): Promise<{ firstDay: s
   return { firstDay: first };
 }
 
-
 function insertUser(
   db: Db,
   username: string,

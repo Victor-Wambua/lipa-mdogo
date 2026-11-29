@@ -69,7 +69,9 @@ test('200% text size and zoom do not lose content (320 CSS px reflow)', async ({
   await page.setViewportSize({ width: 320, height: 640 });
   await freshDemo(page);
   await signInAs(page, 'owner');
-  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await page.evaluate(() =>
+    document.documentElement.style.setProperty('font-size', '200%', 'important'),
+  );
   for (const v of ['/', '/plan/3', '/inbox']) {
     await page.goto(`/#${v}`);
     await page.waitForTimeout(300);

@@ -168,7 +168,10 @@ export function dataTable<T>(opts: {
   );
   const wrap = h(
     'div',
-    { class: 'table-wrap' },
+    // A table that may scroll sideways is a region a keyboard can reach and a screen reader can name.
+    opts.compact
+      ? { class: 'table-wrap', role: 'region', tabindex: '0', 'aria-label': opts.caption }
+      : { class: 'table-wrap' },
     h(
       'table',
       { class: opts.compact ? 'compact' : 'cards', role: 'table' },
