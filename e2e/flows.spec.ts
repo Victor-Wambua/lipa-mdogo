@@ -125,8 +125,10 @@ test('a reload keeps the demo state, and Reset demo restores the starting data',
   test.setTimeout(120_000);
   await freshDemo(page);
   await signInAs(page, 'owner');
+  const before = await page.locator('#demo-date').textContent();
   await page.getByRole('button', { name: /Move forward 7 days/ }).click();
-  await expect(page.locator('#demo-date')).toBeVisible();
+  // wait for the date to change: the first value on screen is the one from before the click
+  await expect(page.locator('#demo-date')).not.toHaveText(before as string);
   const moved = await page.locator('#demo-date').textContent();
   await page.reload();
   await expect(page.locator('#demo-date')).toHaveText(moved as string);
